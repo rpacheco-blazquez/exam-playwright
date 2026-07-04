@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  server:
+    build: ./server
+    container_name: exam-server
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    networks:
+      - exam-net
+
+  browser-client:
+    build: ./browser-client
+    container_name: exam-browser
+    environment:
+      - DISPLAY=${DISPLAY:-:99}
+      - SERVER_WS_URL=ws://server:3000/ws
+      - STUDENT_ID=${STUDENT_ID:-alumno-01}
+      - TARGET_URL=${TARGET_URL:-https://example.com}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+    depends_on:
+      - server
+    restart: unless-stopped
+    networks:
+      - exam-net
+    profiles:
+      - with-browser
+
+  dashboard:
+    build: ./dashboard
+    container_name: exam-dashboard
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+    networks:
+      - exam-net
+
+networks:
+  exam-net:
+    driver: bridge

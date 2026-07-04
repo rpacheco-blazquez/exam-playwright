@@ -1,0 +1,454 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg: #0f1117;
+    --panel-bg: #1a1d27;
+    --border: #2a2d3a;
+    --text: #e1e4ed;
+    --text-muted: #6b7084;
+    --accent: #4f8ff7;
+    --online: #22c55e;
+    --offline: #ef4444;
+    --warning: #f59e0b;
+    --radius: 8px;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: var(--panel-bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-badge.connected {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--online);
+}
+
+.status-badge.disconnected {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--offline);
+}
+
+.student-count {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 16px;
+    padding: 16px 24px;
+    height: calc(100vh - 61px);
+}
+
+.center-columns {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 16px;
+    min-height: 0;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel h2 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.student-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.empty-state {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 24px;
+}
+
+.student-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.student-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.student-card-id {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.student-card-status {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.student-card-status.online {
+    background: var(--online);
+    box-shadow: 0 0 6px var(--online);
+}
+
+.student-card-status.offline {
+    background: var(--offline);
+}
+
+.student-card-detail {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+
+.student-card-detail span {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.timeline-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.filter-input,
+.filter-select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+}
+
+.filter-input {
+    flex: 1;
+}
+
+.filter-select {
+    min-width: 160px;
+}
+
+.btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 0.75rem;
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+.timeline {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.timeline-event {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    font-size: 0.8rem;
+}
+
+.timeline-event:last-child {
+    border-bottom: none;
+}
+
+.event-time {
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-family: "JetBrains Mono", "Cascadia Code", monospace;
+    font-size: 0.7rem;
+    min-width: 80px;
+}
+
+.event-student {
+    color: var(--accent);
+    font-weight: 600;
+    min-width: 90px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.event-type {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    min-width: 80px;
+    text-align: center;
+}
+
+.event-type.navigation {
+    background: rgba(79, 143, 247, 0.2);
+    color: #4f8ff7;
+}
+
+.event-type.click {
+    background: rgba(34, 197, 94, 0.2);
+    color: #22c55e;
+}
+
+.event-type.keydown {
+    background: rgba(168, 85, 247, 0.2);
+    color: #a855f7;
+}
+
+.event-type.request {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+.event-type.response {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+
+.event-type.copy,
+.event-type.paste,
+.event-type.cut {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.event-type.popup-attempt,
+.event-type.download-attempt {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.event-type.tab-visibility {
+    background: rgba(14, 165, 233, 0.2);
+    color: #0ea5e9;
+}
+
+.event-type.focus,
+.event-type.blur {
+    background: rgba(148, 163, 184, 0.2);
+    color: #94a3b8;
+}
+
+.event-type.fullscreen-exit {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.event-type.fullscreen-exit-attempt {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.event-type.blocked-key-combination {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.event-type.url-change {
+    background: rgba(79, 143, 247, 0.2);
+    color: #4f8ff7;
+}
+
+.event-type.page-error {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.event-data {
+    color: var(--text-muted);
+    flex: 1;
+    word-break: break-all;
+}
+
+/* Command Panel */
+.commands-panel {
+    min-width: 300px;
+}
+
+.command-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.cmd-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.cmd-select,
+.cmd-input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: var(--radius);
+    font-size: 0.8rem;
+    width: 100%;
+}
+
+.cmd-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cmd-send-btn {
+    margin-top: 4px;
+    width: 100%;
+}
+
+.cmd-log {
+    overflow-y: auto;
+    flex: 1;
+    font-size: 0.75rem;
+}
+
+.cmd-log-entry {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 4px;
+    margin-bottom: 4px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.cmd-log-entry.success {
+    border-left: 3px solid var(--online);
+}
+
+.cmd-log-entry.error {
+    border-left: 3px solid var(--offline);
+}
+
+.cmd-log-icon {
+    font-size: 0.8rem;
+}
+
+.cmd-log-student {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.cmd-log-action {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1px 6px;
+    border-radius: 4px;
+}
+
+.cmd-log-time {
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    margin-left: auto;
+}
+
+.cmd-screenshot {
+    width: 100%;
+    max-width: 260px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    margin-top: 4px;
+    cursor: pointer;
+}
+
+.cmd-screenshot:hover {
+    border-color: var(--accent);
+}
+
+@media (max-width: 1200px) {
+    .center-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .main {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .center-columns {
+        grid-template-columns: 1fr;
+    }
+}

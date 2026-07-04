@@ -1,0 +1,21 @@
+{
+    "name": "exam-playwright",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Plataforma de navegador seguro para exámenes con Playwright + Docker",
+    "scripts": {
+        "setup": "npm install && npm --prefix server install && npm --prefix browser-client install",
+        "dev:server": "npm --prefix server run dev",
+        "dev:browser": "npm --prefix browser-client run dev",
+        "dev:dashboard": "npx serve dashboard -p 8080",
+        "lint": "eslint server/src/ browser-client/src/ dashboard/app.js",
+        "docker:up": "docker compose up --build",
+        "docker:up:browser": "docker compose --profile with-browser up --build",
+        "docker:down": "docker compose down"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.9.0",
+        "eslint": "^9.9.0"
+    }
+}

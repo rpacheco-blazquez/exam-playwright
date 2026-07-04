@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exam Monitor — Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="header">
+        <h1>📋 Exam Monitor</h1>
+        <div class="header-status">
+            <span id="connectionStatus" class="status-badge disconnected">Desconectado</span>
+            <span id="studentCount" class="student-count">0 alumnos</span>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="panel students-panel">
+            <h2>👨‍🎓 Alumnos</h2>
+            <div id="studentList" class="student-list">
+                <p class="empty-state">Esperando conexiones...</p>
+            </div>
+        </section>
+
+        <div class="center-columns">
+            <section class="panel timeline-panel">
+                <h2>⏱ Timeline en tiempo real</h2>
+                <div class="timeline-controls">
+                    <input type="text" id="filterStudent" placeholder="Filtrar por alumno..." class="filter-input" />
+                    <select id="filterType" class="filter-select">
+                        <option value="">Todos los eventos</option>
+                        <option value="navigation">Navegación</option>
+                        <option value="url-change">Cambio URL</option>
+                        <option value="click">Clics</option>
+                        <option value="keydown">Teclas</option>
+                        <option value="request">Peticiones</option>
+                        <option value="response">Respuestas</option>
+                        <option value="copy">Copy</option>
+                        <option value="paste">Paste</option>
+                        <option value="cut">Cut</option>
+                        <option value="popup-attempt">Popup</option>
+                        <option value="download-attempt">Descarga</option>
+                        <option value="tab-visibility">Pestaña</option>
+                        <option value="focus">Focus</option>
+                        <option value="blur">Blur</option>
+                        <option value="fullscreen-exit">Fullscreen</option>
+                        <option value="fullscreen-exit-attempt">Intento salir fullscreen</option>
+                        <option value="blocked-key-combination">Tecla bloqueada</option>
+                        <option value="command-result">Resultados</option>
+                    </select>
+                    <button id="clearFilter" class="btn btn-sm">Limpiar</button>
+                </div>
+                <div id="timeline" class="timeline">
+                    <p class="empty-state">Sin eventos</p>
+                </div>
+            </section>
+
+            <section class="panel commands-panel">
+                <h2>🎮 Comandos del profesor</h2>
+                <div class="command-form">
+                    <label class="cmd-label">Alumno destino</label>
+                    <select id="cmdTargetStudent" class="cmd-select">
+                        <option value="">Seleccionar alumno...</option>
+                    </select>
+
+                    <label class="cmd-label">Acción</label>
+                    <select id="cmdAction" class="cmd-select">
+                        <option value="">Seleccionar acción...</option>
+                        <option value="block-url">🚫 Bloquear URL</option>
+                        <option value="open-url">🔗 Abrir URL</option>
+                        <option value="close-tab">❌ Cerrar pestaña</option>
+                        <option value="show-notice">📢 Mostrar aviso</option>
+                        <option value="force-fullscreen">🖥 Forzar pantalla completa</option>
+                        <option value="screenshot">📸 Captura de pantalla</option>
+                        <option value="get-active-tab">📑 Pestañas abiertas</option>
+                        <option value="end-exam">⏹ Finalizar examen</option>
+                    </select>
+
+                    <div id="cmdExtraFields" class="cmd-extra"></div>
+
+                    <button id="cmdSend" class="btn cmd-send-btn">Enviar comando</button>
+                </div>
+
+                <div id="cmdLog" class="cmd-log">
+                    <p class="empty-state">Sin comandos enviados</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
